@@ -989,6 +989,17 @@ def align(
       * lon      (lon) float64 16B 100.0 120.0
 
     """
+    from xarray.core.coordinates import Coordinates
+    from xarray.core.dataarray import DataArray
+    from xarray.core.dataset import Dataset
+
+    for obj in objects:
+        if not isinstance(obj, Coordinates | DataArray | Dataset):
+            raise TypeError(
+                "align() only accepts Dataset, DataArray or Coordinates objects, "
+                f"got {type(obj).__name__}"
+            )
+
     aligner = Aligner(
         objects,
         join=join,

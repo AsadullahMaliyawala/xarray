@@ -3816,6 +3816,18 @@ class TestDataArray:
         ):
             broadcast(other)
 
+    @pytest.mark.parametrize("other", [1, np.array([1, 2]), "a"])
+    def test_align_non_xarray_input_raises(self, other: object) -> None:
+        da = DataArray([5, 4], dims="x")
+        with pytest.raises(
+            TypeError, match=r"only accepts Dataset, DataArray or Coordinates"
+        ):
+            align(da, other)
+        with pytest.raises(
+            TypeError, match=r"only accepts Dataset, DataArray or Coordinates"
+        ):
+            align(other)
+
     def test_to_pandas(self) -> None:
         # 0d
         actual_xr = DataArray(42).to_pandas()

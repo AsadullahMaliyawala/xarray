@@ -36,6 +36,11 @@ Bug Fixes
   is not a :py:class:`DataArray` or :py:class:`Dataset`, such as an ``int``,
   instead of an ``AttributeError`` about ``xindexes`` (:issue:`7459`).
   By `Oke Iyanuoluwa <https://github.com/Iyanuoluwa007>`_.
+- :py:func:`align` now raises a clear ``TypeError`` when given an object that
+  is not a :py:class:`DataArray`, :py:class:`Dataset` or :py:class:`Coordinates`,
+  such as an ``int`` or a NumPy array, instead of an ``AttributeError`` about
+  ``xindexes`` or ``copy``.
+  By `Asadullah Maliyawala <https://github.com/AsadullahMaliyawala>`_.
 - :py:meth:`Dataset.plot.quiver` now aligns hue values with the plotted vectors,
   so missing hue values mask the correct arrows (:issue:`8928`).
 - In-place binary operations with a NumPy masked array, e.g. ``da += masked``,
